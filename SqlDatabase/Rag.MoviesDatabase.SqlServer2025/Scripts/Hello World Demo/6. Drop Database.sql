@@ -2,6 +2,10 @@
 	*** Drop Database ***
 */
 
+EXEC sp_configure 'external rest endpoint enabled', 0
+RECONFIGURE
+GO
+
 DECLARE @SessionId int
 
 DECLARE curSession CURSOR FOR
