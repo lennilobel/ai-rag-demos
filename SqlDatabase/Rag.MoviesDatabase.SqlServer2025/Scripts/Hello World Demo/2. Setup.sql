@@ -55,6 +55,12 @@ BEGIN
 END
 GO
 
+-- Test the stored procedure
+DECLARE @Vector vector(1536)
+EXEC VectorizeText 'Sample text to be vectorized', @Vector OUTPUT
+SELECT @Vector
+GO
+
 -- Create a stored procedure to run a vector search using the Cosine Distance metric
 CREATE PROCEDURE VectorSearch
 	@Question varchar(max)
